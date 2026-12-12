@@ -1,0 +1,124 @@
+{
+  "about": "Coding agents whose attribution fails the agent-attribution check. emails: exact addresses an agent writes in a Co-authored-by trailer or as author/committer. bot_logins: GitHub accounts an agent commits or co-authors as; their noreply address (<id>+<login>@users.noreply.github.com, with any id) and the login used as a name both match. names: regular expressions that must match a whole name (case-insensitive), so 'Claude' matches and 'Claude Monet' does not. footers: regular expressions searched for in each line of a commit message and of the pull request description. bot_ids, name_examples and footer_examples are only used by the tests. sources: where each identity was confirmed.",
+  "agents": [
+    {
+      "name": "Claude Code (Anthropic)",
+      "emails": ["noreply@anthropic.com"],
+      "bot_logins": ["claude[bot]"],
+      "bot_ids": {"claude[bot]": 209825114},
+      "names": ["claude", "claude code", "claude (opus|sonnet|haiku|fable)\\b.*"],
+      "name_examples": ["Claude", "Claude Code", "Claude Opus 4.5", "Claude Sonnet 4"],
+      "footers": ["generated with \\[?claude( code)?\\b", "^\\s*claude-session\\s*:"],
+      "footer_examples": [
+        "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+        "Generated with Claude Code",
+        "Claude-Session: https://claude.ai/code/session_0123"
+      ],
+      "sources": [
+        "https://code.claude.com/docs/en/settings-reference.md (attribution.commit, attribution.pr, attribution.sessionUrl)",
+        "https://github.com/anthropics/claude-code-action/blob/main/action.yml (bot_name claude[bot])",
+        "gh api 'users/claude%5Bbot%5D' (id 209825114, type Bot)"
+      ]
+    },
+    {
+      "name": "GitHub Copilot",
+      "emails": [],
+      "bot_logins": ["Copilot", "copilot-swe-agent[bot]", "copilot[bot]", "copilot-pull-request-reviewer[bot]"],
+      "bot_ids": {"Copilot": 198982749, "copilot-swe-agent[bot]": 198982749, "copilot[bot]": 167198135, "copilot-pull-request-reviewer[bot]": 175728472},
+      "names": ["copilot", "github copilot"],
+      "name_examples": ["Copilot", "GitHub Copilot"],
+      "footers": ["^\\s*agent-logs-url\\s*:"],
+      "footer_examples": ["Agent-Logs-Url: https://github.com/octo/repo/sessions/0123"],
+      "sources": [
+        "gh api 'users/copilot-swe-agent%5Bbot%5D' (id 198982749, login Copilot, type Bot)",
+        "https://github.blog/changelog/2026-03-20-trace-any-copilot-coding-agent-commit-to-its-session-logs (Agent-Logs-Url trailer)"
+      ]
+    },
+    {
+      "name": "Cursor",
+      "emails": ["cursoragent@cursor.com"],
+      "bot_logins": ["cursor[bot]", "cursoragent[bot]", "cursoragent"],
+      "bot_ids": {"cursor[bot]": 206951365, "cursoragent[bot]": 201670782, "cursoragent": 199161495},
+      "names": ["cursor", "cursor agent"],
+      "name_examples": ["Cursor", "Cursor Agent"],
+      "footers": ["\\bmade with \\[?cursor\\b"],
+      "footer_examples": ["Made with Cursor", "Made with [Cursor](https://cursor.com)"],
+      "sources": [
+        "Cursor Cloud Agents docs, 'Commit author': Cursor Agent <cursoragent@cursor.com>",
+        "Cursor Git FAQ: 'Made with Cursor' trailer on commits and pull requests",
+        "gh api 'users/cursor%5Bbot%5D' (id 206951365, type Bot)"
+      ]
+    },
+    {
+      "name": "OpenAI Codex",
+      "emails": ["noreply@openai.com"],
+      "bot_logins": ["chatgpt-codex-connector[bot]", "openai-codex[bot]"],
+      "bot_ids": {"chatgpt-codex-connector[bot]": 199175422, "openai-codex[bot]": 215057067},
+      "names": ["codex", "openai codex"],
+      "name_examples": ["Codex", "OpenAI Codex"],
+      "footers": [],
+      "footer_examples": [],
+      "sources": [
+        "https://github.com/openai/codex/blob/main/codex-rs/ext/git-attribution/src/world_state.rs (Co-authored-by: Codex <noreply@openai.com>)",
+        "gh api 'users/chatgpt-codex-connector%5Bbot%5D' (id 199175422, type Bot)"
+      ]
+    },
+    {
+      "name": "Google Gemini and Jules",
+      "emails": [],
+      "bot_logins": ["google-labs-jules[bot]", "gemini-code-assist[bot]", "gemini-cli[bot]", "gemini-code-assist"],
+      "bot_ids": {"google-labs-jules[bot]": 161369871, "gemini-code-assist[bot]": 176961590, "gemini-cli[bot]": 218312386, "gemini-code-assist": 200291788},
+      "names": ["gemini", "gemini cli", "gemini code assist", "jules"],
+      "name_examples": ["Gemini", "Gemini Code Assist", "Jules"],
+      "footers": [],
+      "footer_examples": [],
+      "sources": [
+        "gh api 'users/google-labs-jules%5Bbot%5D' (id 161369871, type Bot; app owned by google-labs-code)",
+        "gh api 'users/gemini-code-assist%5Bbot%5D' (id 176961590, type Bot; app owned by google)",
+        "Gemini CLI writes no co-author trailer (google-gemini/gemini-cli source)"
+      ]
+    },
+    {
+      "name": "Devin (Cognition)",
+      "emails": ["noreply@cognition.ai"],
+      "bot_logins": ["devin-ai-integration[bot]"],
+      "bot_ids": {"devin-ai-integration[bot]": 158243242},
+      "names": ["devin", "devin ai"],
+      "name_examples": ["Devin", "Devin AI"],
+      "footers": ["generated with \\[?devin\\b"],
+      "footer_examples": ["Generated with [Devin](https://devin.ai)"],
+      "sources": [
+        "https://docs.devin.ai/cli/reference/configuration/config-file (attribution: 'Generated with [Devin]' line and 'Co-Authored-By: Devin' trailer)",
+        "https://docs.devin.ai/cli/changelog/stable (trailer email moved from noreply@cognition.ai to the bot email)",
+        "gh api 'users/devin-ai-integration%5Bbot%5D' (id 158243242, type Bot)"
+      ]
+    },
+    {
+      "name": "Aider",
+      "emails": ["aider@aider.chat"],
+      "bot_logins": [],
+      "bot_ids": {},
+      "names": ["aider", "aider \\(.*\\)", ".+ \\(aider\\)"],
+      "name_examples": ["aider", "aider (anthropic/claude-sonnet-4)", "Jane Doe (aider)"],
+      "footers": ["^\\s*aider:\\s"],
+      "footer_examples": ["aider: fix the parser"],
+      "sources": [
+        "https://github.com/Aider-AI/aider/blob/main/aider/repo.py (Co-authored-by: aider ({model}) <aider@aider.chat>; '{name} (aider)' author and committer names; 'aider: ' message prefix)"
+      ]
+    },
+    {
+      "name": "Amp",
+      "emails": ["amp@ampcode.com"],
+      "bot_logins": [],
+      "bot_ids": {},
+      "names": ["amp"],
+      "name_examples": ["Amp"],
+      "footers": ["^\\s*amp-thread(-id)?\\s*:"],
+      "footer_examples": ["Amp-Thread-ID: https://ampcode.com/threads/T-0123"],
+      "sources": [
+        "https://ampcode.com/docs/cli/settings (Co-authored-by: Amp <amp@ampcode.com>, Amp-Thread-ID trailer)",
+        "https://ampcode.com/docs/integrations/github (author Amp <amp@ampcode.com>)"
+      ]
+    }
+  ]
+}

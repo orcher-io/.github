@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Builds commits with and without agent attribution in a throwaway
+  # repository on the runner, and checks which ones the script fails.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the agent-attribution check
+        run: python3 -m unittest discover -s agent-attribution -v
+
+  # The check itself, on this repository's pull requests, from this commit.
+  agent-attribution:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/agent-attribution.yml
