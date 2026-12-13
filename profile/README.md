@@ -90,8 +90,8 @@ The full walkthrough is in [**orcher-io/quickstart**](https://github.com/orcher-
 An agent is a long, expensive, unpredictable workflow, which is what durable
 execution is for:
 
-- **Model calls run once**: a finished call is journaled, so a crashed agent resumes without paying for, or getting a different answer from, the same call again
-- **Tools act once**: a step that sends an email or charges a card is not repeated when the run resumes
+- **Finished model calls are not repeated**: a finished call is journaled, so a crashed agent resumes without paying for, or getting a different answer from, the same call again
+- **Finished tool calls are not repeated**: a step that sent an email or charged a card is not run again when the run resumes. A step cut off by a crash runs again, so give side effects an idempotency key ([guarantees](https://docs.orcher.io/guides/core/guarantees))
 - **People in the loop**: wait hours or days for an approval, with a deadline, and nothing kept running
 - **Flaky APIs**: retry rate limits and timeouts with backoff, and never retry a request that can't succeed
 - **Room for context**: up to 8 MiB per step by default, configurable, and a clear error above it
