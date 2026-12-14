@@ -111,7 +111,8 @@ and the email sent once.
 | <img height="14" src="https://cdn.simpleicons.org/typescript/3178C6"> **TypeScript** | `npm install @orcher/sdk` | [sdk-ts](https://github.com/orcher-io/sdk-ts) <a href="https://www.npmjs.com/package/@orcher/sdk"><img align="right" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.npmjs.org%2F%40orcher%2Fsdk%2Flatest&query=%24.version&prefix=v&label=npm&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="npm"></a> |
 | <img height="14" src="https://cdn.simpleicons.org/python/3776AB"> **Python** | `pip install orcher-sdk` | [sdk-py](https://github.com/orcher-io/sdk-py) <a href="https://pypi.org/project/orcher-sdk/"><img align="right" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpypi.org%2Fpypi%2Forcher-sdk%2Fjson&query=%24.info.version&prefix=v&label=pypi&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="PyPI"></a> |
 
-All three are built on [**sdk-core**](https://github.com/orcher-io/sdk-core),
+The engine itself is in [**orcher-io/orcher**](https://github.com/orcher-io/orcher).
+All three SDKs are built on [**sdk-core**](https://github.com/orcher-io/sdk-core),
 a shared Rust core that handles the connection, the workers and replay, so the
 SDKs behave the same. The wire protocol is in [**protos**](https://github.com/orcher-io/protos), and the
 [**CLI**](https://github.com/orcher-io/cli) runs a local engine and drives workflows on any engine.
@@ -120,11 +121,13 @@ SDKs behave the same. The wire protocol is in [**protos**](https://github.com/or
 
 ### <img height="16" src="https://octicons-col.vercel.app/info/38BDF0"> Status
 
-ORCHER is in **developer preview**. The SDKs, the core, the protocol and the CLI
-are open source under Apache-2.0. The engine is free to download as a container
-image, `ghcr.io/orcher-io/orcher`, for development and evaluation; production
-use needs permission while the preview lasts. APIs may change between minor
-releases until 1.0, and every change is listed in each repository's changelog.
+Everything is open source under Apache-2.0: the
+[engine](https://github.com/orcher-io/orcher), the SDKs, the core, the protocol
+and the CLI. Use it for anything, production included. The engine also ships
+as a container image, `ghcr.io/orcher-io/orcher`.
+
+ORCHER is in **developer preview**, which means APIs may change between minor
+releases until 1.0. Every change is listed in each repository's changelog.
 
 <br />
 

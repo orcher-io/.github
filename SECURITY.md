@@ -18,7 +18,12 @@ maintainers can see the report.
 | Rust SDK | [orcher-io/sdk-rust](https://github.com/orcher-io/sdk-rust/security/advisories/new) |
 | SDK core | [orcher-io/sdk-core](https://github.com/orcher-io/sdk-core/security/advisories/new) |
 | Protocol definitions | [orcher-io/protos](https://github.com/orcher-io/protos/security/advisories/new) |
-| Engine image, quickstart, or not sure | [orcher-io/quickstart](https://github.com/orcher-io/quickstart/security/advisories/new) |
+| Engine and engine image | [orcher-io/orcher](https://github.com/orcher-io/orcher/security/advisories/new) |
+| CLI | [orcher-io/cli](https://github.com/orcher-io/cli/security/advisories/new) |
+| Dashboard | [orcher-io/ui](https://github.com/orcher-io/ui/security/advisories/new) |
+| Documentation site | [orcher-io/docs](https://github.com/orcher-io/docs/security/advisories/new) |
+| Workbench | [orcher-io/workbench](https://github.com/orcher-io/workbench/security/advisories/new) |
+| Quickstart, or not sure | [orcher-io/quickstart](https://github.com/orcher-io/quickstart/security/advisories/new) |
 
 Include the component and version, what an attacker can do, and the steps or
 code that show it.

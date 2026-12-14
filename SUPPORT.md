@@ -1,9 +1,7 @@
 # Getting help
 
-ORCHER is a developer preview. The SDKs are open source; the engine image
-`ghcr.io/orcher-io/orcher` is free to use for development and evaluation, and
-production use requires permission from the maintainers through the
-[orcher-io](https://github.com/orcher-io) GitHub organization. APIs can still
+ORCHER is open source under Apache-2.0, the engine included, and free to use
+for anything, production included. It is a developer preview: APIs can still
 change between minor versions, and support is best effort.
 
 - **Questions and how-to:** ask in
