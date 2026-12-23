@@ -8,5 +8,5 @@
 
 ## Checklist
 
-- [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, ...).
-- [ ] This is a breaking change (mark the commit with `!` and describe the migration above).
+- [ ] The title follows [Conventional Commits](https://www.conventionalcommits.org) (`feat: ...`, `fix(scope): ...`). It becomes the commit message.
+- [ ] This is a breaking change (put `!` before the colon in the title and describe the migration above).
