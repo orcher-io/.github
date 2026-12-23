@@ -1,0 +1,54 @@
+# Fails a pull request whose title is not a Conventional Commit, because the
+# title becomes the commit on main that releases are cut from. The rules are in
+# pr-title/check.py. Call it from a repository like this, pinned to a commit of
+# this repository:
+#
+#   on:
+#     pull_request:
+#       types: [opened, synchronize, reopened, edited]
+#   permissions:
+#     contents: read
+#   jobs:
+#     pr-title:
+#       uses: orcher-io/.github/.github/workflows/pr-title.yml@<sha>
+#
+# The check it reports is "pr-title / check". It uses no secrets, so it runs
+# the same for pull requests from forks.
+name: PR title
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Without these the checkout below would quietly fall back to the default
+      # branch of the calling repository.
+      - name: Find the version of the check this workflow was called at
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "$WORKFLOW_REPOSITORY" ] || [ -z "$WORKFLOW_SHA" ]; then
+            echo "::error::job.workflow_repository or job.workflow_sha is empty"
+            exit 1
+          fi
+          echo "Check: $WORKFLOW_REPOSITORY@$WORKFLOW_SHA"
+
+      - name: Check out the check
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: pr-title
+
+      # The title comes from the event file, never through the shell.
+      - name: Check the title
+        run: python3 pr-title/check.py --event "$GITHUB_EVENT_PATH"

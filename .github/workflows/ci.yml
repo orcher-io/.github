@@ -10,8 +10,9 @@ permissions:
   contents: read
 
 jobs:
-  # Builds commits with and without agent attribution in a throwaway
-  # repository on the runner, and checks which ones the script fails.
+  # Runs both checks against examples that should pass and fail. The
+  # agent-attribution tests build commits in a throwaway repository on the
+  # runner.
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -21,8 +22,14 @@ jobs:
           persist-credentials: false
       - name: Test the agent-attribution check
         run: python3 -m unittest discover -s agent-attribution -v
+      - name: Test the pull request title check
+        run: python3 -m unittest discover -s pr-title -v
 
-  # The check itself, on this repository's pull requests, from this commit.
+  # The checks themselves, on this repository's pull requests, from this commit.
   agent-attribution:
     if: github.event_name == 'pull_request'
     uses: ./.github/workflows/agent-attribution.yml
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/pr-title.yml
