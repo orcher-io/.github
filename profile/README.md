@@ -134,7 +134,7 @@ releases until 1.0. Every change is listed in each repository's changelog.
 ### <img height="16" src="https://octicons-col.vercel.app/comment-discussion/38BDF0"> Get involved
 
 - Questions and ideas: [Discussions](https://github.com/orcher-io/quickstart/discussions)
-- Chat: [Discord](https://discord.gg/BwWEDJzTs)
+- Chat: [Discord](https://discord.gg/38gKYBUqjZ)
 - Bugs and feature requests: open an issue in the repository it concerns
 - Security reports: privately, as described in our [security policy](https://github.com/orcher-io/.github/blob/main/SECURITY.md)
 - News: join the list at [orcher.io](https://orcher.io)
