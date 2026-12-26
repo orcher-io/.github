@@ -8,6 +8,8 @@ change between minor versions, and support is best effort.
   [Discussions](https://github.com/orcher-io/quickstart/discussions) (the
   [Q&A](https://github.com/orcher-io/quickstart/discussions/categories/q-a)
   category). Ideas and things you built are welcome there too.
+- **Chat:** join us on [Discord](https://discord.gg/38gKYBUqjZ). For an answer
+  that others can find later, ask in Discussions.
 - **Bugs:** open an issue in the repository of the component that misbehaves,
   using the bug report form. If you are not sure which one, use
   [orcher-io/quickstart](https://github.com/orcher-io/quickstart/issues/new/choose).
