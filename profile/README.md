@@ -10,8 +10,8 @@
 
 <br />
 
-ORCHER is a durable execution engine. You write workflows as ordinary async
-code in Rust, TypeScript or Python. The engine records each step as it
+ORCHER is a durable execution engine. You write workflows as ordinary code in
+Rust, TypeScript, Python, Go or Java. The engine records each step as it
 completes, so a crash, a deploy or a restart resumes the run where it stopped
 instead of starting it over, or losing it.
 
@@ -110,9 +110,11 @@ and the email sent once.
 | <img height="14" src="https://cdn.simpleicons.org/rust/CE422B"> **Rust** | `cargo add orcher-sdk` | [sdk-rust](https://github.com/orcher-io/sdk-rust) <a href="https://crates.io/crates/orcher-sdk"><img align="right" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcrates.io%2Fapi%2Fv1%2Fcrates%2Forcher-sdk&query=%24.crate.max_version&prefix=v&label=crates.io&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="crates.io"></a> |
 | <img height="14" src="https://cdn.simpleicons.org/typescript/3178C6"> **TypeScript** | `npm install @orcher/sdk` | [sdk-ts](https://github.com/orcher-io/sdk-ts) <a href="https://www.npmjs.com/package/@orcher/sdk"><img align="right" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.npmjs.org%2F%40orcher%2Fsdk%2Flatest&query=%24.version&prefix=v&label=npm&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="npm"></a> |
 | <img height="14" src="https://cdn.simpleicons.org/python/3776AB"> **Python** | `pip install orcher-sdk` | [sdk-py](https://github.com/orcher-io/sdk-py) <a href="https://pypi.org/project/orcher-sdk/"><img align="right" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpypi.org%2Fpypi%2Forcher-sdk%2Fjson&query=%24.info.version&prefix=v&label=pypi&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="PyPI"></a> |
+| <img height="14" src="https://cdn.simpleicons.org/go/00ADD8"> **Go** | `go get github.com/orcher-io/sdk-go` | [sdk-go](https://github.com/orcher-io/sdk-go) <a href="https://pkg.go.dev/github.com/orcher-io/sdk-go"><img align="right" src="https://img.shields.io/github/v/tag/orcher-io/sdk-go?label=go&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="Go module"></a> |
+| <img height="14" src="https://cdn.simpleicons.org/openjdk/E76F00"> **Java** | [`io.orcher:orcher-sdk`](https://github.com/orcher-io/sdk-java#install) | [sdk-java](https://github.com/orcher-io/sdk-java) <a href="https://central.sonatype.com/artifact/io.orcher/orcher-sdk"><img align="right" src="https://img.shields.io/maven-central/v/io.orcher/orcher-sdk?label=maven&style=flat-square&labelColor=0a0a0a&color=04B385&cacheSeconds=600" alt="Maven Central"></a> |
 
 The engine itself is in [**orcher-io/orcher**](https://github.com/orcher-io/orcher).
-All three SDKs are built on [**sdk-core**](https://github.com/orcher-io/sdk-core),
+All five SDKs are built on [**sdk-core**](https://github.com/orcher-io/sdk-core),
 a shared Rust core that handles the connection, the workers and replay, so the
 SDKs behave the same. The wire protocol is in [**protos**](https://github.com/orcher-io/protos), and the
 [**CLI**](https://github.com/orcher-io/cli) runs a local engine and drives workflows on any engine.
@@ -139,4 +141,4 @@ releases until 1.0. Every change is listed in each repository's changelog.
 - Security reports: privately, as described in our [security policy](https://github.com/orcher-io/.github/blob/main/SECURITY.md)
 - News: join the list at [orcher.io](https://orcher.io)
 
-<sub>Rust, TypeScript and Python logos are trademarks of their respective owners, shown to indicate the languages each SDK is for.</sub>
+<sub>Rust, TypeScript, Python, Go and Java logos are trademarks of their respective owners, shown to indicate the languages each SDK is for.</sub>
